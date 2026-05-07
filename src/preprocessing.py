@@ -48,7 +48,7 @@ def _handle_missing(df: pd.DataFrame) -> pd.DataFrame:
 
     # Forward fill then backward fill for time-series continuity
     numeric_cols = df.select_dtypes(include=[np.number]).columns
-    df[numeric_cols] = df[numeric_cols].fillna(method="ffill").fillna(method="bfill")
+    df[numeric_cols] = df[numeric_cols].ffill().bfill()
 
     remaining = df.isnull().sum().sum()
     if remaining > 0:
