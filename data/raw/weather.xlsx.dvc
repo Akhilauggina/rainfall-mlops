@@ -1,0 +1,5 @@
+outs:
+- md5: eaa48104c7c3fe5597067d1cb295464d
+  size: 64579550
+  hash: md5
+  path: weather.xlsx
