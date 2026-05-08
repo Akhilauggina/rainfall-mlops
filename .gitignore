@@ -13,7 +13,6 @@ data/raw/*.csv
 data/processed/*.csv
 
 # Models (tracked by DVC, not git)
-models/*.pkl
 models/*.joblib
 
 # MLflow
