@@ -1,0 +1,70 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/weather.csv
+      hash: md5
+      md5: 3b84fbeb2388ce0b295c05352d864366
+      size: 85821892
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 1a324eb2148b7614218f980a18efa96b
+      size: 1852
+    outs:
+    - path: data/processed/ingested.csv
+      hash: md5
+      md5: 18dfc24b21668827a75e5b7c563c6460
+      size: 85821892
+  preprocess:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/processed/ingested.csv
+      hash: md5
+      md5: 18dfc24b21668827a75e5b7c563c6460
+      size: 85821892
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 29a67f0845553fa56ae81af1daccea67
+      size: 2534
+    outs:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 4f7c5157856d93e1a7dc10fb55d4c08a
+      size: 85821892
+  featurize:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 4f7c5157856d93e1a7dc10fb55d4c08a
+      size: 85821892
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: a2d9db65a9e45f32834288de3fd8f3d5
+      size: 3232
+    outs:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 44827416172087152cb4297ead776278
+      size: 199604771
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 44827416172087152cb4297ead776278
+      size: 199604771
+    - path: src/train.py
+      hash: md5
+      md5: aa181c74d74e9df59406bbbbf048cce4
+      size: 4013
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 3bb86180d70087dcf6c56341c3e4dd1f
+      size: 83
+    - path: models/best_model.pkl
+      hash: md5
+      md5: 706d04971df0fa0641fec34ca7bf1980
+      size: 238264

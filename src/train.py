@@ -28,7 +28,7 @@ MODEL_DIR = "models"
 METRICS_PATH = "metrics.json"
 
 RF_PARAMS = {
-    "n_estimators": 200,
+    "n_estimators": 50,
     "max_depth": 10,
     "min_samples_split": 5,
     "min_samples_leaf": 2,
@@ -37,7 +37,7 @@ RF_PARAMS = {
 }
 
 XGB_PARAMS = {
-    "n_estimators": 200,
+    "n_estimators": 50,
     "max_depth": 6,
     "learning_rate": 0.05,
     "subsample": 0.8,
@@ -75,9 +75,9 @@ def train_model(model, model_name: str, X_train, X_test, y_train, y_test) -> dic
         mlflow.log_metrics({f"test_{k}":  v for k, v in test_metrics.items()})
 
         # Cross-validation score
-        cv_scores = cross_val_score(model, X_train, y_train, cv=5, scoring="r2")
-        mlflow.log_metric("cv_r2_mean", round(float(cv_scores.mean()), 4))
-        mlflow.log_metric("cv_r2_std",  round(float(cv_scores.std()), 4))
+        # cv_scores = cross_val_score(model, X_train, y_train, cv=5, scoring="r2")
+        # mlflow.log_metric("cv_r2_mean", round(float(cv_scores.mean()), 4))
+        # mlflow.log_metric("cv_r2_std",  round(float(cv_scores.std()), 4))
 
         # Log model artifact
         mlflow.sklearn.log_model(model, f"{model_name}_model")
@@ -100,7 +100,10 @@ def save_best_model(result: dict) -> None:
 
 def main():
     logger.info("Loading feature dataset...")
-    df = pd.read_csv("data/processed/features.csv", parse_dates=["date"])
+    df = pd.read_csv(
+    "data/processed/features.csv",
+    parse_dates=["date"]
+).sample(50000, random_state=42)
     X, y = get_feature_target(df)
 
     X_train, X_test, y_train, y_test = train_test_split(
@@ -109,7 +112,7 @@ def main():
     logger.info(f"Train size: {len(X_train)} | Test size: {len(X_test)}")
 
     results = []
-    results.append(train_model(RandomForestRegressor(**RF_PARAMS),  "RandomForest", X_train, X_test, y_train, y_test))
+    # results.append(train_model(RandomForestRegressor(**RF_PARAMS),  "RandomForest", X_train, X_test, y_train, y_test))
     results.append(train_model(XGBRegressor(**XGB_PARAMS),          "XGBoost",      X_train, X_test, y_train, y_test))
 
     # Pick best by test R²
