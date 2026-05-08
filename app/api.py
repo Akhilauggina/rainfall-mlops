@@ -19,25 +19,41 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
 class WeatherInput(BaseModel):
-    temperature:        float = Field(..., example=28.5,  description="Temperature in °C")
-    humidity:           float = Field(..., example=75.0,  description="Relative humidity (%)")
-    pressure:           float = Field(..., example=1010.0,description="Atmospheric pressure (hPa)")
-    month:              int   = Field(..., example=7,     description="Month (1–12)")
-    season_encoded:     int   = Field(..., example=2,     description="Season: 0=winter,1=spring,2=summer,3=autumn")
-    day_of_year:        int   = Field(..., example=200,   description="Day of year (1–366)")
-    temp_humidity_ratio:float = Field(..., example=0.38,  description="temperature / humidity")
-    pressure_diff:      float = Field(..., example=-2.0,  description="Pressure change from previous day")
-    temp_lag1:          float = Field(..., example=29.0,  description="Yesterday's temperature")
-    humidity_lag1:      float = Field(..., example=72.0,  description="Yesterday's humidity")
-    pressure_lag1:      float = Field(..., example=1012.0,description="Yesterday's pressure")
-    rainfall_lag1:      float = Field(..., example=5.0,   description="Yesterday's rainfall (mm)")
-    rainfall_lag7:      float = Field(..., example=3.5,   description="Rainfall 7 days ago (mm)")
-    rainfall_7d_avg:    float = Field(..., example=4.2,   description="7-day rolling avg rainfall (mm)")
-    rainfall_7d_std:    float = Field(..., example=1.8,   description="7-day rolling std of rainfall")
-    temp_7d_avg:        float = Field(..., example=28.0,  description="7-day rolling avg temperature")
-    humidity_7d_avg:    float = Field(..., example=73.0,  description="7-day rolling avg humidity")
+    temperature: float
+    humidity: float
+    pressure: float
+    month: int
+    season_encoded: int
+    day_of_year: int
+    temp_humidity_ratio: float
+    pressure_diff: float
+    humidity_lag1: float
+    pressure_lag1: float
+    rainfall_lag1: float
+    rainfall_lag7: float
+    rainfall_7d_avg: float
+    rainfall_7d_std: float
+    temp_7d_avg: float
+    humidity_7d_avg: float
+# class WeatherInput(BaseModel):
+#     temperature:        float = Field(..., example=28.5,  description="Temperature in °C")
+#     humidity:           float = Field(..., example=75.0,  description="Relative humidity (%)")
+#     pressure:           float = Field(..., example=1010.0,description="Atmospheric pressure (hPa)")
+#     month:              int   = Field(..., example=7,     description="Month (1–12)")
+#     season_encoded:     int   = Field(..., example=2,     description="Season: 0=winter,1=spring,2=summer,3=autumn")
+#     day_of_year:        int   = Field(..., example=200,   description="Day of year (1–366)")
+#     temp_humidity_ratio:float = Field(..., example=0.38,  description="temperature / humidity")
+#     pressure_diff:      float = Field(..., example=-2.0,  description="Pressure change from previous day")
+#     temperature_lag1:          float = Field(..., example=29.0,  description="Yesterday's temperature")
+#     humidity_lag1:      float = Field(..., example=72.0,  description="Yesterday's humidity")
+#     pressure_lag1:      float = Field(..., example=1012.0,description="Yesterday's pressure")
+#     rainfall_lag1:      float = Field(..., example=5.0,   description="Yesterday's rainfall (mm)")
+#     rainfall_lag7:      float = Field(..., example=3.5,   description="Rainfall 7 days ago (mm)")
+#     rainfall_7d_avg:    float = Field(..., example=4.2,   description="7-day rolling avg rainfall (mm)")
+#     rainfall_7d_std:    float = Field(..., example=1.8,   description="7-day rolling std of rainfall")
+#     temp_7d_avg:        float = Field(..., example=28.0,  description="7-day rolling avg temperature")
+#     humidity_7d_avg:    float = Field(..., example=73.0,  description="7-day rolling avg humidity")
 
 
 class PredictionResponse(BaseModel):
